@@ -4,7 +4,7 @@ using namespace std;
 
 int t, n, x, y, d;
 
-int bfs(int p, const vector<vector<int>>& adj, vector<int>& vis) {
+int bfs(int p, vector<int>& vis, const vector<pair<int,int>>& v) {
     queue<int> q;
     vis[p] = 1;
     q.push(p);
@@ -14,15 +14,17 @@ int bfs(int p, const vector<vector<int>>& adj, vector<int>& vis) {
         q.pop();
         for (int i = 0; i < n + 2; i++) {
             if (xp == i) continue;
-            if (adj[xp][i] == 1 && vis[i] == 0) {
+            d = abs(v[xp].first - v[i].first) + abs(v[xp].second - v[i].second);
+
+            if (d <= 1000 && vis[i] == 0) {
                 q.push(i);
                 vis[i] = 1;
-                if (i == n + 1) return 1;
             }
         }
     }
 
-    return -1;
+    if (vis[n + 1] == 1) return 1;
+    else return -1;
 }
 
 int main(void) {
@@ -37,17 +39,8 @@ int main(void) {
             v.push_back({x, y});
         }
 
-        vector<vector<int>> adj(n+3);
         vector<int> vis(n+3);
-        for (int i = 0; i < n + 2; i++) {
-            for (int j = 0; j < n + 2; j++) {
-                d = abs(v[i].first - v[j].first) + abs(v[i].second - v[j].second);
-                if (d == 0 || d > 1000) adj[i].push_back(-1);
-                else adj[i].push_back(1);
-            }
-        }
-
-        if (bfs(0, adj, vis) == 1) cout << "happy\n";
+        if (bfs(0, vis, v) == 1) cout << "happy\n";
         else cout << "sad\n";
     }
 
