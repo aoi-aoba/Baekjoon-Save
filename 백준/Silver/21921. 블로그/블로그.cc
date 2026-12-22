@@ -17,7 +17,7 @@ int main(void) {
     }
 
     for (int i = 0; i <= x; i++) {
-        if (i + n > 250000) break;
+        if (i + n > x) break;
         v.push_back(arr[i + n] - arr[i]);
     }
 
