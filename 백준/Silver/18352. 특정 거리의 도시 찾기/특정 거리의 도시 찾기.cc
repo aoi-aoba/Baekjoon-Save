@@ -14,7 +14,7 @@ void bfs(int s, vector<vector<int>>& adj, vector<int>& vis) {
         q.pop();
 
         for (int nxt: adj[cur]) {
-            if (vis[nxt] != -1) continue;
+            if (vis[nxt] != -1 || vis[cur] > k) continue;
             vis[nxt] = vis[cur] + 1;
             q.push(nxt);
         }
